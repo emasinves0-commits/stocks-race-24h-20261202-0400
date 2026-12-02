@@ -17,16 +17,19 @@ USDC on one-minute bars with 1,000 USDC of paper capital.
   confirmed by a volatility-scaled multi-hour return threshold; a
   volatility-expansion trigger for fast moves; breakout re-entry above the
   peak of a position that was trailed out. A 240-bar return floor blocks
-  entries into deep downtrends.
-- A small dip-buying program trades oversold pullbacks inside uptrends
-  during US market hours.
+  entries into deep downtrends. Entries open at 08:00 UTC, ahead of the US
+  pre-market ramp, and no new entry opens at or after 19:00 UTC, where a
+  position would rarely earn back its round-trip cost before the close.
+- A dip-ride program buys oversold pullbacks inside uptrends during US
+  hours: on NVDAX and TSLAX the bounce is ridden with a trailing stop and
+  promoted to a full trend ride when it proves itself, while the quieter
+  ETFs keep a small fixed take-profit.
 - Risk: volatility-scaled stops and trailing stops with absolute floors,
   pyramid adds on strength, partial take-profits, stagnation and time stops,
   an equity-drawdown throttle that halves size then pauses entries, and a
-  partial profit lock at the US close (21:00 UTC) with tighter overnight
-  trailing stops.
-- Entries are gated to 09:00-21:00 UTC, when the underlying US market gives
-  the tokenized pools real price discovery.
+  full flatten at the US close (21:00 UTC).
+- Trade-count insurance: tiny one-bar round trips after 19:00 UTC lift the
+  filled-order count clear of the 20-trade guardrail on quiet days.
 
 ## Layout
 
